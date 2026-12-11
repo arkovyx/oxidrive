@@ -41,3 +41,5 @@ q                                             # quit
 # TIP: you can use the number next to a device instead of its full path.
 
 ```
+
+<p align="center"><sub>Made by Arkovyx</sub></p>
