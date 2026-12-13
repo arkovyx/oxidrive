@@ -1,12 +1,12 @@
 import shlex
 import difflib
 
-from ui import (
+from .ui import (
     say, show_banner, clear_screen, help_menu,
     version, red, yellow, cyan, dim, green, reset, magenta,
 )
-from devices import show_devices, _assert_linux
-from commands import show_info, burn, format_drive, wipe_drive
+from .devices import show_devices, _assert_linux
+from .commands import show_info, burn, format_drive, wipe_drive
 
 
 known = [

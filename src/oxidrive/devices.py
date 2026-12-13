@@ -2,8 +2,8 @@ import os
 import platform
 import re
 
-from ui import say, cyan, red, yellow, dim, bold, green, reset
-from helpers import run
+from .ui import say, cyan, red, yellow, dim, bold, green, reset
+from .helpers import run
 
 
 def _assert_linux() -> None:

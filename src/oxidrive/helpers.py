@@ -1,7 +1,7 @@
 import os
 import subprocess
 
-from ui import is_root
+from .ui import is_root
 
 
 def run(cmd: str, wait: int = 15) -> str | None:

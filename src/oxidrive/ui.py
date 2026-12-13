@@ -9,7 +9,8 @@ yellow = "\033[93m"
 cyan = "\033[96m"
 magenta = "\033[95m"
 
-version = "v0.1.3"
+from . import __version__
+version = "v" + __version__
 
 banner = """
 > ======================================================== <

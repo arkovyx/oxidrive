@@ -1,9 +1,9 @@
 import os
 import shlex
 
-from ui import say, cyan, red, yellow, green, dim, bold, reset
-from helpers import run, run_as_root, fix_path
-from devices import pick_device, device_ok, mounted_at, check_before_writing
+from .ui import say, cyan, red, yellow, green, dim, bold, reset
+from .helpers import run, run_as_root, fix_path
+from .devices import pick_device, device_ok, mounted_at, check_before_writing
 
 
 def show_info(value):
