@@ -3,9 +3,9 @@ import difflib
 
 from ui import (
     say, show_banner, clear_screen, help_menu,
-    version, red, yellow, cyan, dim, green, reset, magenta
+    version, red, yellow, cyan, dim, green, reset, magenta,
 )
-from devices import show_devices
+from devices import show_devices, _assert_linux
 from commands import show_info, burn, format_drive, wipe_drive
 
 
@@ -15,18 +15,16 @@ known = [
 ]
 
 
-def suggest(word):
+def suggest(word: str) -> str | None:
     hits = difflib.get_close_matches(word, known, n=1, cutoff=0.6)
-    if hits:
-        return hits[0]
-    return None
+    return hits[0] if hits else None
 
 
-def handle(raw):
+def handle(raw: str) -> bool:
     try:
         argv = shlex.split(raw)
-    except ValueError as e:
-        say("  [!] bad quoting: " + str(e), red)
+    except ValueError as exc:
+        say(f"  [!] bad quoting: {exc}", red)
         return True
 
     if not argv:
@@ -44,7 +42,7 @@ def handle(raw):
         print(help_menu)
         return True
     if cmd == "version":
-        say("  oxidrive " + version, cyan, True)
+        say(f"  oxidrive {version}", cyan, True)
         return True
     if cmd in ("clear", "cls"):
         clear_screen()
@@ -83,33 +81,29 @@ def handle(raw):
             burn(argv[1], argv[2])
         return True
 
-    say("  unknown command: " + cmd, yellow)
+    say(f"  unknown command: {cmd}", yellow)
     hint = suggest(cmd)
     if hint:
-        say("  did you mean: " + hint + "?", dim)
+        say(f"  did you mean: {hint}?", dim)
     else:
         say("  type 'help' for usage.", dim)
     return True
 
 
-def shell():
+def shell() -> None:
+    _assert_linux()
     show_banner()
     say("  type 'help' for commands, 'q' to quit.", dim)
     print()
 
     while True:
         try:
-            line = input(green + "oxidrive" + reset + " " + magenta + ">" + reset + " ")
-            line = line.strip()
+            line = input(f"{green}oxidrive{reset} {magenta}>{reset} ").strip()
             if not line:
                 continue
             if not handle(line):
                 break
-        except KeyboardInterrupt:
-            say("")
-            say("bye", cyan)
-            break
-        except EOFError:
+        except (KeyboardInterrupt, EOFError):
             say("")
             say("bye", cyan)
             break
