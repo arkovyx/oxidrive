@@ -21,10 +21,10 @@
 
 # Installation
 ```
-git clone https://github.com/arkovyx/oxidrive.git
-pip install -r requirements.txt
-python oxidrive.py
+pipx install oxidrive
 ```
+> Don't have `pipx`? Install it first, then re-run the command above:
+> `pacman -S python-pipx`
 
 # Usage
 ```
