@@ -37,15 +37,27 @@ def get_devices() -> list[dict]:
 
     return devices
 
-
 def show_devices() -> list[dict]:
     devices = get_devices()
     if not devices:
         say("")
         say("[!] no removable devices found.", yellow)
         return devices
-    # … existing display logic …
 
+    print()
+    say("  available devices", cyan, True)
+    say("  " + "-" * 60, dim)
+    print("  " + bold + "IDX  DEVICE                SIZE        MODEL" + reset)
+    say("  " + "-" * 60, dim)
+
+    for i, d in enumerate(devices):
+        num = str(i + 1)
+        print("  " + green + "[" + num + "]" + reset + "  "
+              + d["path"].ljust(20) + yellow + d["size"].ljust(12)
+              + reset + d["model"])
+
+    say("  " + "-" * 60, dim)
+    return devices
 
 def pick_device(value: str) -> str:
     if not value:
