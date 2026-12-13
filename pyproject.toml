@@ -14,7 +14,7 @@ authors = [{ name = "arkovyx" }]
 dependencies = []
 
 [project.scripts]
-oxidrive = "shell:shell"
+oxidrive = "oxidrive.shell:shell"
 
-[tool.setuptools]
-py-modules = ["commands", "devices", "helpers", "shell", "ui"]
+[tool.setuptools.packages.find]
+where = ["src"]
